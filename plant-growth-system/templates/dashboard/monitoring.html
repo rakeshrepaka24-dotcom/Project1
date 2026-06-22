@@ -1,0 +1,50 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block page_title %}Live Monitoring{% endblock %}
+{% block header_title %}Live Monitoring{% endblock %}
+{% block header_subtitle %}Real-time IoT sensor readings and environmental trends{% endblock %}
+
+{% block topbar_actions %}
+<button class="btn btn-secondary btn-sm" id="btnRefresh">Refresh</button>
+<button class="btn btn-primary btn-sm" id="btnSimulate">Simulate Reading</button>
+{% endblock %}
+
+{% block content %}
+<section class="sensor-grid">
+  <article class="sensor-card soil">
+    <div class="sensor-icon">💧</div>
+    <span class="sensor-label">Soil Moisture</span>
+    <span class="sensor-value" id="valSoil">--</span>
+    <span class="sensor-unit">%</span>
+  </article>
+  <article class="sensor-card temp">
+    <div class="sensor-icon">🌡️</div>
+    <span class="sensor-label">Temperature</span>
+    <span class="sensor-value" id="valTemp">--</span>
+    <span class="sensor-unit">°C</span>
+  </article>
+  <article class="sensor-card humidity">
+    <div class="sensor-icon">💨</div>
+    <span class="sensor-label">Humidity</span>
+    <span class="sensor-value" id="valHumidity">--</span>
+    <span class="sensor-unit">%</span>
+  </article>
+  <article class="sensor-card light">
+    <div class="sensor-icon">☀️</div>
+    <span class="sensor-label">Light Intensity</span>
+    <span class="sensor-value" id="valLight">--</span>
+    <span class="sensor-unit">lux</span>
+  </article>
+</section>
+
+<article class="panel panel-chart">
+  <div class="panel-header">
+    <h2>Environmental Trends</h2>
+    <p class="panel-desc">Last 30 sensor readings</p>
+  </div>
+  <canvas id="trendsChart" height="100"></canvas>
+</article>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/monitoring.js') }}"></script>
+{% endblock %}

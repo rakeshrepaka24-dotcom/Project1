@@ -1,0 +1,25 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block page_title %}Alerts{% endblock %}
+{% block header_title %}Alerts{% endblock %}
+{% block header_subtitle %}Real-time warnings for critical environmental conditions{% endblock %}
+
+{% block topbar_actions %}
+<button class="btn btn-secondary btn-sm" id="btnRefreshAlerts">Refresh</button>
+{% endblock %}
+
+{% block content %}
+<div class="alert-filters">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="critical">Critical</button>
+  <button class="filter-btn" data-filter="warning">Warning</button>
+  <button class="filter-btn" data-filter="info">Info</button>
+</div>
+
+<ul class="alerts-feed" id="alertsList">
+  <li class="alert-empty">Loading alerts...</li>
+</ul>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+{% endblock %}

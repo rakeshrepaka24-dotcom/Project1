@@ -1,0 +1,32 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block page_title %}Settings{% endblock %}
+{% block header_title %}Settings{% endblock %}
+{% block header_subtitle %}Account and application preferences{% endblock %}
+
+{% block content %}
+<div class="grid-2">
+  <article class="panel">
+    <div class="panel-header"><h2>Profile</h2></div>
+    <div class="profile-card">
+      <div class="profile-avatar">{{ user.full_name[0] | upper }}</div>
+      <div class="profile-details">
+        <div class="profile-row"><label>Full Name</label><span>{{ user.full_name }}</span></div>
+        <div class="profile-row"><label>Email</label><span>{{ user.email }}</span></div>
+        <div class="profile-row"><label>Farm Name</label><span>{{ user.farm_name or 'Not set' }}</span></div>
+        <div class="profile-row"><label>Member Since</label><span>{{ user.created_at[:10] if user.created_at else 'N/A' }}</span></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="panel">
+    <div class="panel-header"><h2>About System</h2></div>
+    <ul class="about-list">
+      <li><strong>Project</strong> AI-Based Plant Growth Monitoring</li>
+      <li><strong>Stack</strong> Python · Flask · SQLite · scikit-learn</li>
+      <li><strong>Sensors</strong> Soil, Temperature, Humidity, Light</li>
+      <li><strong>ML Model</strong> Random Forest Regressor</li>
+    </ul>
+    <a href="{{ url_for('logout') }}" class="btn btn-outline btn-block" style="margin-top:1.5rem">Sign Out</a>
+  </article>
+</div>
+{% endblock %}

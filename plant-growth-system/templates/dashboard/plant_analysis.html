@@ -1,0 +1,115 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block page_title %}Plant Image Analysis{% endblock %}
+{% block header_title %}Plant Image Analysis{% endblock %}
+{% block header_subtitle %}Upload a plant photo — AI vision analyzes foliage health and growth status{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/plant_analysis.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="plant-analysis-layout">
+  <section class="panel upload-panel">
+    <div class="panel-header">
+      <h2>Upload Plant Image</h2>
+      <p class="panel-desc">Take a clear photo of leaves or crop canopy in daylight</p>
+    </div>
+
+    <div class="upload-zone" id="uploadZone">
+      <input type="file" id="imageInput" accept="image/png,image/jpeg,image/jpg,image/webp" hidden>
+      <div class="upload-placeholder" id="uploadPlaceholder">
+        <div class="upload-icon">📷</div>
+        <p><strong>Drag & drop</strong> your plant image here</p>
+        <p class="upload-hint">or click to browse · PNG, JPG, WEBP · max 8 MB</p>
+      </div>
+      <img id="imagePreview" class="image-preview hidden" alt="Plant preview">
+    </div>
+
+    <div class="upload-actions">
+      <button type="button" class="btn btn-secondary" id="btnClear" disabled>Clear</button>
+      <button type="button" class="btn btn-primary" id="btnAnalyze" disabled>Analyze Plant Growth</button>
+    </div>
+    <div id="uploadError" class="upload-error hidden"></div>
+  </section>
+
+  <section class="panel results-panel hidden" id="resultsPanel">
+    <div class="panel-header">
+      <h2>Analysis Results</h2>
+      <span class="growth-badge" id="resultStatus">--</span>
+    </div>
+
+    <div class="results-grid">
+      <div class="result-images">
+        <figure>
+          <figcaption>Original</figcaption>
+          <img id="resultOriginal" alt="Original plant">
+        </figure>
+        <figure id="overlayFigure" class="hidden">
+          <figcaption>AI Detection Overlay</figcaption>
+          <img id="resultOverlay" alt="Analysis overlay">
+        </figure>
+      </div>
+
+      <div class="result-metrics">
+        <div class="health-score-ring">
+          <span class="health-value" id="healthScore">--</span>
+          <span class="health-label">Health Score</span>
+        </div>
+        <div class="metric-bars">
+          <div class="metric-bar-item">
+            <div class="metric-bar-header"><span>Green Vegetation</span><strong id="metricGreen">--%</strong></div>
+            <div class="metric-bar-track"><div class="metric-bar-fill green" id="barGreen"></div></div>
+          </div>
+          <div class="metric-bar-item">
+            <div class="metric-bar-header"><span>Leaf Coverage</span><strong id="metricLeaf">--%</strong></div>
+            <div class="metric-bar-track"><div class="metric-bar-fill teal" id="barLeaf"></div></div>
+          </div>
+          <div class="metric-bar-item">
+            <div class="metric-bar-header"><span>Chlorophyll Vitality</span><strong id="metricVitality">--%</strong></div>
+            <div class="metric-bar-track"><div class="metric-bar-fill blue" id="barVitality"></div></div>
+          </div>
+          <div class="metric-bar-item">
+            <div class="metric-bar-header"><span>Stress Indicators</span><strong id="metricStress">--%</strong></div>
+            <div class="metric-bar-track"><div class="metric-bar-fill stress" id="barStress"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="yield-result-banner hidden" id="yieldBanner">
+      <div>
+        <span class="upload-hint">Predicted crop yield from this image</span>
+        <strong id="analysisPredictedYield">--</strong>
+        <span class="upload-hint">quintals/hectare</span>
+      </div>
+      <a href="{{ url_for('dashboard_prediction') }}" class="btn btn-primary btn-sm">View Full Prediction</a>
+    </div>
+
+    <div class="result-summary">
+      <h3>Growth Assessment</h3>
+      <p id="resultSummary"></p>
+    </div>
+
+    <div class="result-issues" id="issuesBlock">
+      <h3>Issues Detected</h3>
+      <ul id="issuesList"></ul>
+    </div>
+
+    <div class="result-recommendations">
+      <h3>Recommendations</h3>
+      <ul id="recommendationsList"></ul>
+    </div>
+  </section>
+</div>
+
+<article class="panel history-panel">
+  <div class="panel-header"><h2>Recent Analyses</h2></div>
+  <div id="historyGrid" class="history-grid">
+    <p class="history-empty">No analyses yet. Upload a plant image above.</p>
+  </div>
+</article>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/plant_analysis.js') }}"></script>
+{% endblock %}

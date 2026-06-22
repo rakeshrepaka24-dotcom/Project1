@@ -1,0 +1,61 @@
+{% extends "base_public.html" %}
+{% block title %}Register{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block body %}
+<div class="auth-layout">
+  <aside class="auth-aside">
+    <a href="{{ url_for('home') }}" class="brand">
+      <span class="brand-icon">🌱</span>
+      <span class="brand-text">AgriGrow</span>
+    </a>
+    <h2>Start smart farming</h2>
+    <p>Create your account and begin monitoring crops with AI-powered insights.</p>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <h1>Create Account</h1>
+      <p class="auth-subtitle">Register to access the monitoring dashboard</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" class="auth-form">
+        <div class="form-group">
+          <label for="full_name">Full Name</label>
+          <input type="text" id="full_name" name="full_name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@farm.com" required>
+        </div>
+        <div class="form-group">
+          <label for="farm_name">Farm Name <span class="optional">(optional)</span></label>
+          <input type="text" id="farm_name" name="farm_name" placeholder="Green Valley Farm">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Min. 6 characters" required minlength="6">
+          </div>
+          <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" name="confirm_password" placeholder="Repeat password" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+
+      <p class="auth-footer-text">
+        Already have an account? <a href="{{ url_for('login') }}">Sign in</a>
+      </p>
+    </div>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block page_title %}Overview{% endblock %}
+{% block header_title %}Overview{% endblock %}
+{% block header_subtitle %}Welcome back, {{ user.full_name.split()[0] }} — here's your farm at a glance{% endblock %}
+
+{% block topbar_actions %}
+<button class="btn btn-primary btn-sm" id="btnQuickSimulate">+ Simulate Reading</button>
+{% endblock %}
+
+{% block content %}
+<div class="stats-row" id="statsRow">
+  <article class="stat-card">
+    <span class="stat-label">Soil Moisture</span>
+    <span class="stat-value" id="ovSoil">--</span>
+    <span class="stat-unit">%</span>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Temperature</span>
+    <span class="stat-value" id="ovTemp">--</span>
+    <span class="stat-unit">°C</span>
+  </article>
+  <article class="stat-card highlight">
+    <span class="stat-label">Predicted Yield</span>
+    <span class="stat-value" id="ovYield">--</span>
+    <span class="stat-unit">q/ha</span>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Growth Status</span>
+    <span class="stat-value stat-text" id="ovGrowth">--</span>
+  </article>
+</div>
+
+<div class="grid-2">
+  <article class="panel">
+    <div class="panel-header">
+      <h2>Quick Actions</h2>
+    </div>
+    <div class="quick-actions">
+      <a href="{{ url_for('dashboard_sensors') }}" class="action-card">
+        <span class="action-icon">📡</span>
+        <span class="action-title">Submit Sensor Data</span>
+        <span class="action-desc">Manual IoT input</span>
+      </a>
+      <a href="{{ url_for('dashboard_prediction') }}" class="action-card">
+        <span class="action-icon">📊</span>
+        <span class="action-title">Run Prediction</span>
+        <span class="action-desc">ML yield forecast</span>
+      </a>
+      <a href="{{ url_for('dashboard_monitoring') }}" class="action-card">
+        <span class="action-icon">📈</span>
+        <span class="action-title">View Trends</span>
+        <span class="action-desc">Live charts</span>
+      </a>
+      <a href="{{ url_for('dashboard_plant_analysis') }}" class="action-card">
+        <span class="action-icon">📷</span>
+        <span class="action-title">Analyze Plant Image</span>
+        <span class="action-desc">Upload photo for growth check</span>
+      </a>
+      <a href="{{ url_for('dashboard_alerts') }}" class="action-card">
+        <span class="action-icon">🔔</span>
+        <span class="action-title">Check Alerts</span>
+        <span class="action-desc">Warnings &amp; notices</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="panel">
+    <div class="panel-header">
+      <h2>Latest Recommendations</h2>
+    </div>
+    <div class="rec-block">
+      <h3>💧 Irrigation</h3>
+      <p id="ovIrrigation">No data yet. Simulate or submit sensor readings.</p>
+    </div>
+    <div class="rec-block">
+      <h3>🌿 Fertilization</h3>
+      <p id="ovFertilizer">Recommendations appear after sensor data is recorded.</p>
+    </div>
+  </article>
+</div>
+
+<article class="panel">
+  <div class="panel-header">
+    <h2>Recent Activity Summary</h2>
+  </div>
+    <div class="summary-metrics">
+    <div class="metric"><span id="metricReadings">0</span><label>Total Readings</label></div>
+    <div class="metric"><span id="metricAnalyses">0</span><label>Image Analyses</label></div>
+    <div class="metric"><span id="metricAlerts">0</span><label>Alerts Logged</label></div>
+    <div class="metric"><span id="metricPredictions">0</span><label>Predictions Made</label></div>
+  </div>
+</article>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/overview.js') }}"></script>
+{% endblock %}

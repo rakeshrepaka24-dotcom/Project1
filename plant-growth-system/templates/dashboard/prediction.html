@@ -1,0 +1,85 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block page_title %}Yield Prediction{% endblock %}
+{% block header_title %}Yield Prediction{% endblock %}
+{% block header_subtitle %}Upload a plant image — yield is calculated dynamically from foliage analysis{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/plant_analysis.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="panel upload-panel-yield">
+  <div class="panel-header">
+    <h2>Upload Plant Image for Yield Prediction</h2>
+    <p class="panel-desc">Yield (quintals/hectare) is computed from your image — health score, green %, leaf coverage, vitality &amp; stress</p>
+  </div>
+  <div class="upload-zone upload-zone-compact" id="yieldUploadZone">
+    <input type="file" id="yieldImageInput" accept="image/png,image/jpeg,image/jpg,image/webp" hidden>
+    <div class="upload-placeholder" id="yieldUploadPlaceholder">
+      <div class="upload-icon">🌾</div>
+      <p><strong>Drop plant image here</strong> to predict crop yield</p>
+      <p class="upload-hint">PNG, JPG, WEBP · max 8 MB</p>
+    </div>
+    <img id="yieldImagePreview" class="image-preview hidden" alt="Preview">
+  </div>
+  <div class="upload-actions">
+    <button type="button" class="btn btn-secondary btn-sm" id="btnYieldClear" disabled>Clear</button>
+    <button type="button" class="btn btn-primary" id="btnYieldPredict" disabled>Predict Yield from Image</button>
+  </div>
+  <div id="yieldUploadError" class="upload-error hidden"></div>
+</section>
+
+<div class="grid-2">
+  <article class="panel panel-yield">
+    <div class="panel-header">
+      <h2>Predicted Crop Yield</h2>
+      <span class="source-badge" id="predictionSource">—</span>
+    </div>
+    <div class="yield-hero">
+      <span class="yield-number" id="predictedYield">--</span>
+      <span class="yield-unit">quintals / hectare</span>
+    </div>
+    <p class="yield-note" id="yieldNote">Upload a plant image to calculate yield.</p>
+    <div class="growth-badge" id="growthStatus">Awaiting image</div>
+    <div class="growth-meter">
+      <div class="growth-meter-label">
+        <span>Plant Health (from image)</span>
+        <strong id="growthScore">--%</strong>
+      </div>
+      <div class="meter-track"><div class="meter-fill" id="growthMeterFill" style="width:0%"></div></div>
+    </div>
+    <figure id="predImageWrap" class="pred-image-wrap hidden">
+      <img id="predImagePreview" alt="Analyzed plant">
+    </figure>
+  </article>
+
+  <article class="panel">
+    <div class="panel-header">
+      <h2>Image Analysis Inputs</h2>
+      <p class="panel-desc">Metrics extracted from your photo — drive the ML yield model</p>
+    </div>
+    <ul class="param-list" id="paramList">
+      <li><span>Health Score</span><strong id="paramHealth">--</strong></li>
+      <li><span>Green Vegetation</span><strong id="paramGreen">--</strong></li>
+      <li><span>Leaf Coverage</span><strong id="paramLeaf">--</strong></li>
+      <li><span>Chlorophyll Vitality</span><strong id="paramVitality">--</strong></li>
+      <li><span>Stress Level</span><strong id="paramStress">--</strong></li>
+    </ul>
+  </article>
+</div>
+
+<div class="grid-2">
+  <article class="panel rec-panel irrigation">
+    <div class="panel-header"><h2>💧 Irrigation Advice</h2></div>
+    <p id="irrigationAdvice" class="rec-text">Based on image analysis after upload.</p>
+  </article>
+  <article class="panel rec-panel fertilizer">
+    <div class="panel-header"><h2>🌿 Fertilization Advice</h2></div>
+    <p id="fertilizerAdvice" class="rec-text">Based on image analysis after upload.</p>
+  </article>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/prediction.js') }}"></script>
+{% endblock %}
